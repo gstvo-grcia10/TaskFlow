@@ -29,7 +29,7 @@
 <script>
 // Após publicar a API na Vercel, substitua o endereço abaixo pela URL pública do seu projeto.
 // Exemplo: https://taskflow-api-seuusuario.vercel.app
-const API_BASE = (window.TASKFLOW_API_URL || (location.protocol === 'file:' ? 'http://localhost:3000' : 'https://SEU-PROJETO.vercel.app')).replace(/\/$/,'') + '/api';
+const API_BASE = (window.TASKFLOW_API_URL || (location.protocol === 'file:' ? 'http://localhost:3000' : 'https://task-flow-neon-ten.vercel.app')).replace(/\/$/,'') + '/api';
 const $ = id => document.getElementById(id);
 let tasks=[],users=[],categories=[],editingId=null;
 async function api(path,options={}){const response=await fetch(API_BASE+path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.erro||`Erro HTTP ${response.status}`);return data}
