@@ -27,8 +27,9 @@
  <div class="formfield full"><label for="category">Categoria</label><select class="field" id="category" required></select></div>
  </div><div class="modal-actions"><button type="button" class="secondary" id="cancel">Cancelar</button><button type="submit" id="save">Salvar tarefa</button></div></form></div></div>
 <script>
-// Para hospedagem: defina window.TASKFLOW_API_URL antes deste script, apontando para a URL pública da API.
-const API_BASE = (window.TASKFLOW_API_URL || (location.protocol === 'file:' ? 'http://localhost:3000' : location.origin)).replace(/\/$/,'') + '/api';
+// Após publicar a API na Vercel, substitua o endereço abaixo pela URL pública do seu projeto.
+// Exemplo: https://taskflow-api-seuusuario.vercel.app
+const API_BASE = (window.TASKFLOW_API_URL || (location.protocol === 'file:' ? 'http://localhost:3000' : 'https://SEU-PROJETO.vercel.app')).replace(/\/$/,'') + '/api';
 const $ = id => document.getElementById(id);
 let tasks=[],users=[],categories=[],editingId=null;
 async function api(path,options={}){const response=await fetch(API_BASE+path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.erro||`Erro HTTP ${response.status}`);return data}
